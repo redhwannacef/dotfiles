@@ -56,31 +56,55 @@ function kill_port -d "Kill process given a port"
 end
 
 function v -d "Run Neovim in current directory or choose a git worktree"
-    if test (count $argv) -ge 1
-        cd $argv[1]; or return 1
+    if test (count $argv) -gt 0
+        nvim $argv
+    else
+        nvim .
     end
+end
 
-    command git rev-parse --show-toplevel >/dev/null 2>/dev/null
+function wt -d "Jump to the same path in another git worktree"
+    set target (pwd)
+    set repo_root (command git -C "$target" rev-parse --show-toplevel 2>/dev/null)
     if test $status -ne 0
-        nvim .
-        return
+        printf 'not in a git repository\n' >&2
+        return 1
     end
 
-    set worktrees (command git worktree list)
+    set relative_path (string replace -r "^"(string escape --style=regex -- "$repo_root")"/?" '' -- "$target")
+    set worktrees (command git -C "$repo_root" worktree list)
 
-    if not set -q worktrees[2]
-        nvim .
-        return
+    if test -z "$worktrees"
+        printf 'no worktrees found\n' >&2
+        return 1
     end
 
-    set selected_worktree (printf '%s\n' $worktrees | fzf --height=40% --layout=reverse --border --info=inline --cycle --prompt='worktree> ')
-
-    if test -z "$selected_worktree"
-        return
+    set entries
+    for line in $worktrees
+        set -a entries "$line"
     end
 
-    set selected_path (string split -m 1 ' ' -- $selected_worktree)[1]
+    if not set -q entries[1]
+        printf 'no worktrees found\n' >&2
+        return 1
+    end
 
-    cd "$selected_path"; or return 1
-    nvim .
+    set selected_entry (printf '%s\n' $entries | fzf --height=40% --layout=reverse --border --info=inline --cycle --prompt='worktree> ')
+    if test -z "$selected_entry"
+        return 1
+    end
+
+    set selected_path (string split -m 1 ' ' -- "$selected_entry")[1]
+    set destination "$selected_path"
+
+    if test -n "$relative_path"
+        set destination "$selected_path/$relative_path"
+    end
+
+    if not test -d "$destination"
+        printf 'path does not exist in selected worktree: %s\n' "$destination" >&2
+        return 1
+    end
+
+    cd "$destination"; or return 1
 end
