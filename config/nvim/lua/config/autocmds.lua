@@ -6,3 +6,11 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+--
+-- vim.api.nvim_create_autocmd("FileType", {
+--   pattern = { "typescript", "typescriptreact" },
+--   callback = function()
+--     pcall(vim.opt_local.indentkeys.remove, vim.opt_local.indentkeys, { "o", "O" })
+--     pcall(vim.opt_local.cinkeys.remove, vim.opt_local.cinkeys, { "o", "O" })
+--   end,
+-- })
