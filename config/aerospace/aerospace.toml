@@ -10,7 +10,7 @@ config-version = 2
 after-startup-command = []
 
 # Start AeroSpace at login
-start-at-login = false
+start-at-login = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -140,10 +140,10 @@ on-mode-changed = []
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     ctrl-shift-semicolon = 'mode service'
 
-    #### Custom commands
-
     ctrl-right = 'workspace --wrap-around next'
     ctrl-left = 'workspace --wrap-around prev'
+
+    ctrl-shift-space = 'layout floating tiling'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -176,4 +176,25 @@ on-mode-changed = []
 
 [[on-window-detected]]
   if.app-id = "com.apple.iCal"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "ru.keepcoder.Telegram"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "com.apple.reminders"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "net.whatsapp.WhatsApp"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = "com.apple.TextEdit"
+  run = "layout floating"
+
+[[on-window-detected]]
+  if.app-id = 'com.brave.Browser'
+  if.window-title-regex-substring = "^Browser Extension"
   run = "layout floating"
