@@ -14,6 +14,7 @@ setup_packages() {
   for entry in "$dotfiles_dir/packages"/*; do
     (
       source "$entry"
+
       config_name="$(basename "$entry")"
       echo "  Configuring package: $config_name"
 
@@ -21,13 +22,14 @@ setup_packages() {
         "    - Installing packages: $(packages)" \
         install_packages "$(packages)"
 
+      pkg_config_dir="$(config_dir "$os")"
       run_hook \
-        "    - Linking Config: $(config_dir)" \
-        link_config "$dotfiles_dir/config/$(config_dir)" "$config_dir/$(config_dir)"
+        "    - Linking Config: $pkg_config_dir" \
+        link_config "$dotfiles_dir/config" "$config_dir" "$pkg_config_dir"
 
       run_hook \
         "    - Running setup for $config_name" \
-        setup "$config_dir"
+        setup "$config_dir" "$os"
 
       echo
     )
