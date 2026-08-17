@@ -12,6 +12,11 @@ setup() {
   local config_dir="$1"
   local user_config_file="$config_dir/git/user-config"
 
+  if [ -e "$user_config_file" ]; then
+    echo -e "      - Skipping git user configuration ($user_config_file already exists)"
+    return 0
+  fi
+
   # The ANSI escape codes are used to move the cursor up and clear the line so that it shows the entered value
   read -p "      - Enter your Git name (optional): " git_name
   echo -ne "\033[1A\033[2K\r      - Enter your Git name (optional): $git_name\n"
