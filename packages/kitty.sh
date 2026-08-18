@@ -12,12 +12,16 @@ setup() {
   local config_dir="$1"
   local os="$2"
 
-  if [[ "$os" != "arch" ]]; then
-    return 0
+  local kitty_dir="$config_dir/kitty"
+  local theme_link="$kitty_dir/theme.conf"
+  local theme_target
+
+  if [[ "$os" == "arch" ]]; then
+    theme_target="$HOME/.local/state/omarchy/current/theme/kitty.conf"
+  else
+    theme_target="./tokyo-night.conf"
   fi
 
-  local kitty_conf="$config_dir/kitty/kitty.conf"
-
-  sed -i 's|include \./tokyo-night\.conf|include ~/.local/state/omarchy/current/theme/kitty.conf|' "$kitty_conf"
-  echo "      - Updated $kitty_conf to use the omarchy theme"
+  ln -sfn "$theme_target" "$theme_link"
+  echo "      - Linked $theme_link -> $theme_target"
 }

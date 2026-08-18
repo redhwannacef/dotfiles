@@ -1,2 +1,4 @@
 config/git/user-config
 config/fish/config.local.fish
+config/kitty/theme.conf
+config/nvim/lua/plugins/theme.lua

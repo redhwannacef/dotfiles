@@ -12,16 +12,16 @@ setup() {
   local config_dir="$1"
   local os="$2"
 
-  if [[ "$os" != "arch" ]]; then
-    return 0
+  local plugins_dir="$config_dir/nvim/lua/plugins"
+  local theme_link="$plugins_dir/theme.lua"
+  local theme_target
+
+  if [[ "$os" == "arch" ]]; then
+    theme_target="$HOME/.local/state/omarchy/current/theme/neovim.lua"
+  else
+    theme_target="theme.default.lua"
   fi
 
-  local theme_link="$config_dir/nvim/lua/plugins/theme.lua"
-  local theme_target="$HOME/.local/state/omarchy/current/theme/neovim.lua"
-  local relative_target
-
-  relative_target="$(realpath -m --relative-to="$(dirname "$theme_link")" "$theme_target")"
-
-  ln -sfn "$relative_target" "$theme_link"
-  echo "      - Linked $theme_link -> $relative_target"
+  ln -sfn "$theme_target" "$theme_link"
+  echo "      - Linked $theme_link -> $theme_target"
 }
