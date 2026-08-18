@@ -41,6 +41,7 @@ alias t='tree'
 alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
 alias o="open ."
 alias oc="opencode"
+alias c="claude"
 alias wa='workapps'
 
 function gr -d "Rebase ontop of deault branch or supplied branch"
