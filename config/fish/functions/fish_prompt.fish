@@ -1,5 +1,11 @@
 function fish_prompt -d "Shell prompt function"
-    printf '%s%s > ' (_prompt) (_git_prompt)
+    printf '%s%s%s > ' (_ssh_prompt) (_prompt) (_git_prompt)
+end
+
+function _ssh_prompt
+    if set -q SSH_CONNECTION
+        echo -n -s (set_color --bold --background yellow black) " $(prompt_hostname) " (set_color normal) ' '
+    end
 end
 
 function _prompt
