@@ -5,8 +5,8 @@ packages() {
   local common="fish fzf zoxide ripgrep eza lazygit bat"
 
   case "$os" in
-  # lazydocker is not in apt, setup installs it
-  debian) echo "$common fd-find nodejs npm kitty-terminfo curl" ;;
+  # lazydocker and node come from mise
+  debian) echo "$common fd-find kitty-terminfo" ;;
   *) echo "$common fd lazydocker fnm" ;;
   esac
 }
@@ -30,11 +30,6 @@ setup() {
     mkdir -p "$HOME/.local/bin"
     ln -sfn /usr/bin/fdfind "$HOME/.local/bin/fd"
     ln -sfn /usr/bin/batcat "$HOME/.local/bin/bat"
-
-    local arch
-    arch="$(uname -m)"
-    install_github_release lazydocker jesseduffield/lazydocker \
-      "lazydocker_{version}_Linux_${arch/aarch64/arm64}.tar.gz" lazydocker
 
     local user
     user="$(id -un)"

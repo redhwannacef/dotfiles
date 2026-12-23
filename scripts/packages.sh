@@ -6,7 +6,6 @@ setup_packages() {
   local os=$3
 
   source "$dotfiles_dir/scripts/helpers/install.${os}.sh"
-  source "$dotfiles_dir/scripts/helpers/github_release.sh"
   source "$dotfiles_dir/scripts/helpers/link.sh"
   source "$dotfiles_dir/scripts/helpers/run_hook.sh"
 

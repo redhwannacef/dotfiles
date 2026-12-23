@@ -1,0 +1,7 @@
+# Tools that apt lacks or ships too old. Only linked on Debian.
+[tools]
+node = "lts"
+neovim = "latest"
+lazydocker = "latest"
+claude = "latest"
+opencode = "latest"

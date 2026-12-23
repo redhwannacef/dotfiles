@@ -10,6 +10,10 @@ source $__fish_config_dir/aliases.fish
 
 command -q zoxide; and zoxide init fish | source
 command -q fzf; and fzf --fish | source
+# Omarchy already activates mise before this file loads
+if command -q mise; and not functions -q mise
+    mise activate fish | source
+end
 command -q fnm; and fnm env --use-on-cd --shell fish | source
 
 # omarchy-fish's vendor conf.d inits starship before this file loads, which
