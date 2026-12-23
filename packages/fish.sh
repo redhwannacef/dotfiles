@@ -35,6 +35,15 @@ setup() {
     arch="$(uname -m)"
     install_github_release lazydocker jesseduffield/lazydocker \
       "lazydocker_{version}_Linux_${arch/aarch64/arm64}.tar.gz" lazydocker
+
+    local user
+    user="$(id -un)"
+
+    if [ "$(getent passwd "$user" | cut -d: -f7)" != "/usr/bin/fish" ]; then
+      # sudo avoids chsh asking for a password, which breaks with curl | bash
+      sudo chsh -s /usr/bin/fish "$user"
+      echo "      - Set fish as the login shell"
+    fi
   fi
 
   fish -c "source ~/.config/fish/config.fish"

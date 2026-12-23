@@ -35,21 +35,6 @@ curl -fsSL \
   | INSTALL_DIR=~/my-custom-location bash
 ```
 
-### Debian
-
-Debian 13 is supported, mainly as a server used over SSH. Run it as a normal user
-with sudo.
-
-Everything comes from apt except Neovim (too old for LazyVim) and lazydocker
-(not packaged). Those are installed from their GitHub releases into
-`~/.local/opt`, and running `./scripts/setup.sh` again upgrades them.
-
-To make fish the login shell:
-
-```bash
-chsh -s /usr/bin/fish
-```
-
 ## Package structure
 
 A package is an implementation of an interface that exports the
