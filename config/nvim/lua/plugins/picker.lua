@@ -20,6 +20,13 @@ return {
               relativenumber = true,
             },
           },
+          input = {
+            keys = {
+              -- <c-v> defaults to edit_vsplit, which silently swallows paste attempts;
+              -- rebind it to paste from the system clipboard like everywhere else
+              ["<c-v>"] = { "<c-r>+", mode = "i", expr = true },
+            },
+          },
         },
       },
     },
