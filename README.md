@@ -24,7 +24,7 @@ Or clone and run manually:
 git clone https://github.com/redhwannacef/dotfiles.git \
   ~/.local/share/redhwans-dotfiles
 cd ~/.local/share/redhwans-dotfiles
-./setup.sh
+./scripts/setup.sh
 ```
 
 To install to a custom location, set the `INSTALL_DIR` environment variable:
@@ -35,13 +35,28 @@ curl -fsSL \
   | INSTALL_DIR=~/my-custom-location bash
 ```
 
+### Debian
+
+Debian 13 is supported, mainly as a server used over SSH. Run it as a normal user
+with sudo.
+
+Everything comes from apt except Neovim (too old for LazyVim) and lazydocker
+(not packaged). Those are installed from their GitHub releases into
+`~/.local/opt`, and running `./scripts/setup.sh` again upgrades them.
+
+To make fish the login shell:
+
+```bash
+chsh -s /usr/bin/fish
+```
+
 ## Package structure
 
 A package is an implementation of an interface that exports the
 following functions:
 
-- `packages`: The packages to be installed (space separated, these are the
-  names that home brew recognises)
+- `packages`: The packages to be installed (space separated). It receives the
+  OS (`macos`, `arch` or `debian`) so names can differ between package managers.
 
 - `config_dir`: The name of the directory for the matching config that lives in
   the `config` directory.
@@ -72,5 +87,5 @@ Neovim configuration
 If you already have the repository cloned, run:
 
 ```bash
-./setup.sh
+./scripts/setup.sh
 ```

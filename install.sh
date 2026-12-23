@@ -10,6 +10,8 @@ detect_os() {
     echo "macos"
   elif [[ -f /etc/arch-release ]]; then
     echo "arch"
+  elif grep -qx "ID=debian" /etc/os-release 2>/dev/null; then
+    echo "debian"
   else
     echo -e "\033[0;31mError:\033[0m Unsupported operating system"
     exit 1
@@ -31,6 +33,9 @@ install_package_manager() {
   elif [[ "$os" == "arch" ]]; then
     echo "  - Refreshing pacman repositories"
     sudo pacman -Syu --noconfirm
+  elif [[ "$os" == "debian" ]]; then
+    echo "  - Refreshing apt repositories"
+    sudo apt-get update
   fi
 }
 
@@ -44,6 +49,8 @@ install_git() {
       brew install git
     elif [[ "$os" == "arch" ]]; then
       sudo pacman -S --noconfirm git
+    elif [[ "$os" == "debian" ]]; then
+      sudo apt-get install -y git
     fi
     echo -e "    - git installed successfully"
   else
@@ -57,19 +64,21 @@ OS=$(detect_os)
 install_package_manager "$OS"
 install_git "$OS"
 
-# Check if the directory already exists
-if [ -e "$INSTALL_DIR" ]; then
-  echo -e "\033[0;31mError:\033[0m Installation directory already exists: $INSTALL_DIR"
+if [ -d "$INSTALL_DIR/.git" ]; then
+  echo "  - Using existing clone at $INSTALL_DIR"
+elif [ -e "$INSTALL_DIR" ]; then
+  echo -e "\033[0;31mError:\033[0m $INSTALL_DIR already exists and is not a git repository"
   echo "Please remove it first or set a INSTALL_DIR env var to a different location"
   exit 1
+else
+  # Create parent directory if needed
+  mkdir -p "$(dirname "$INSTALL_DIR")"
+
+  echo "  - Cloning repository from $REPO_URL"
+  git clone --quiet "$REPO_URL" "$INSTALL_DIR"
+  echo -e "    - Repository cloned successfully"
 fi
 
-# Create parent directory if needed
-mkdir -p "$(dirname "$INSTALL_DIR")"
-
-echo "  - Cloning repository from $REPO_URL"
-git clone --quiet "$REPO_URL" "$INSTALL_DIR"
-echo -e "    - Repository cloned successfully"
 echo -e "Install Complete. Running setup script... \n"
 
 cd "$INSTALL_DIR"
