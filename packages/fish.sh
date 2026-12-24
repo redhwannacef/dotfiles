@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 packages() {
-  echo "fish fzf zoxide ripgrep eza fd lazygit lazydocker fnm"
+  echo "fish fzf zoxide ripgrep eza fd bat lazygit lazydocker fnm"
 }
 
 config_dir() {

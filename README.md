@@ -24,7 +24,7 @@ Or clone and run manually:
 git clone https://github.com/redhwannacef/dotfiles.git \
   ~/.local/share/redhwans-dotfiles
 cd ~/.local/share/redhwans-dotfiles
-./setup.sh
+./scripts/setup.sh
 ```
 
 To install to a custom location, set the `INSTALL_DIR` environment variable:
@@ -72,5 +72,5 @@ Neovim configuration
 If you already have the repository cloned, run:
 
 ```bash
-./setup.sh
+./scripts/setup.sh
 ```

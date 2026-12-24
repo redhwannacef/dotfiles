@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 packages() {
-  echo ""
+  echo "kitty"
 }
 
 config_dir() {
