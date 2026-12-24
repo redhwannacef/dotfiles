@@ -13,16 +13,13 @@ dependencies and setup steps.
 To install from scratch, run:
 
 ```bash
-curl -fsSL \
-  https://raw.githubusercontent.com/redhwannacef/dotfiles/main/install.sh \
-  | bash
+curl -fsSL https://raw.githubusercontent.com/redhwannacef/dotfiles/main/install.sh | bash
 ```
 
 Or clone and run manually:
 
 ```bash
-git clone https://github.com/redhwannacef/dotfiles.git \
-  ~/.local/share/redhwans-dotfiles
+git clone https://github.com/redhwannacef/dotfiles.git ~/.local/share/redhwans-dotfiles
 cd ~/.local/share/redhwans-dotfiles
 ./scripts/setup.sh
 ```
@@ -30,9 +27,7 @@ cd ~/.local/share/redhwans-dotfiles
 To install to a custom location, set the `INSTALL_DIR` environment variable:
 
 ```bash
-curl -fsSL \
-  https://raw.githubusercontent.com/redhwannacef/dotfiles/main/install.sh \
-  | INSTALL_DIR=~/my-custom-location bash
+curl -fsSL https://raw.githubusercontent.com/redhwannacef/dotfiles/main/install.sh | INSTALL_DIR=~/my-custom-location bash
 ```
 
 ## Package structure
