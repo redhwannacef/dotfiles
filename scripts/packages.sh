@@ -19,8 +19,8 @@ setup_packages() {
       echo "  Configuring package: $config_name"
 
       run_hook \
-        "    - Installing packages: $(packages)" \
-        install_packages "$(packages)"
+        "    - Installing packages: $(packages "$os")" \
+        install_packages "$(packages "$os")"
 
       pkg_config_dir="$(config_dir "$os")"
       run_hook \

@@ -40,8 +40,8 @@ curl -fsSL \
 A package is an implementation of an interface that exports the
 following functions:
 
-- `packages`: The packages to be installed (space separated, these are the
-  names that home brew recognises)
+- `packages`: The packages to be installed (space separated). It receives the
+  OS (`macos` or `arch`) so names can differ between package managers.
 
 - `config_dir`: The name of the directory for the matching config that lives in
   the `config` directory.
