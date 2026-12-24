@@ -28,6 +28,9 @@ install_package_manager() {
     else
       echo -e "    - Homebrew is already installed"
     fi
+  elif [[ "$os" == "arch" ]] && command -v omarchy &>/dev/null; then
+    # Omarchy blocks direct pacman system upgrades
+    echo "  - Skipping system upgrade (run 'omarchy update' to update Omarchy)"
   elif [[ "$os" == "arch" ]]; then
     echo "  - Refreshing pacman repositories"
     sudo pacman -Syu --noconfirm
